@@ -1,0 +1,80 @@
+
+# GitHub Activity Automation System - Configuration File
+# All runtime parameters live here. Never hardcode these in source files.
+
+github:
+  # The GitHub username to operate under (also set GITHUB_TOKEN in .env)
+  username: "CH-Shireesha"
+
+daily_commit:
+  # Name of the tracking file committed each run
+  tracking_file: "activity.log"
+  # How many commits to make per run (randomly chosen between min and max, inclusive)
+  commit_count_min: 1
+  commit_count_max: 3
+  # Pool of commit messages – one is chosen at random per commit
+  commit_messages:
+    - "chore: update activity log"
+    - "chore: daily progress tracker"
+    - "chore: automated daily sync"
+    - "chore: routine maintenance update"
+    - "chore: contribution tracker update"
+    - "docs: update activity record"
+    - "chore: scheduled daily commit"
+  # Path to the state file that stores last-run metadata
+  state_file: "state/daily_commit_state.json"
+
+project_creator:
+  # How often (in days) to create a simple project
+  simple_project_interval_days: 3
+  # How often (in days) to create a complex project
+  complex_project_interval_days: 7
+  # Supported languages for stub project generation
+  languages:
+    - python
+    - javascript
+  # Path to the file that persists the list of already-created projects
+  created_projects_file: "state/created_projects.json"
+  # State file for tracking last creation date
+  state_file: "state/project_creator_state.json"
+  # Built-in fallback project ideas when external API is unavailable
+  fallback_ideas:
+    - name: "cli-todo-app"
+      description: "A simple command-line TODO manager with file persistence."
+      language: python
+    - name: "weather-dashboard"
+      description: "Fetch and display weather data for any city using a public API."
+      language: python
+    - name: "markdown-notes"
+      description: "A lightweight Markdown note-taking CLI tool."
+      language: python
+    - name: "expense-tracker"
+      description: "Track daily expenses and generate monthly summaries."
+      language: python
+    - name: "url-shortener"
+      description: "A minimal URL shortener backed by a local SQLite database."
+      language: python
+    - name: "quiz-app"
+      description: "Interactive terminal quiz game with score tracking."
+      language: javascript
+    - name: "pomodoro-timer"
+      description: "Command-line Pomodoro productivity timer with sound alerts."
+      language: javascript
+    - name: "json-diff-tool"
+      description: "Diff two JSON files and highlight structural differences."
+      language: javascript
+    - name: "password-generator"
+      description: "Configurable password generator with strength estimation."
+      language: python
+    - name: "file-organizer"
+      description: "Automatically sort files in a directory by extension and date."
+      language: python
+
+# Kill switch: set to true to immediately halt both agents without any API calls
+kill_switch: false
+
+logging:
+  # Log file path (relative to project root)
+  log_file: "logs/automation.log"
+  # Logging level: DEBUG | INFO | WARNING | ERROR | CRITICAL
+  level: "INFO"

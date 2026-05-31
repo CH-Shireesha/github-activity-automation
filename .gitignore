@@ -1,0 +1,26 @@
+# Environment & secrets — NEVER commit these
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+dist/
+build/
+*.egg-info/
+
+# Logs
+logs/
+*.log
+
+# State files (local to each machine)
+state/
+
+# macOS & editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
